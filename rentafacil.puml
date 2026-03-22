@@ -1,0 +1,60 @@
+@startuml
+
+class Vehiculo{
+    - Placa placa[1]
+    - Marca marca[1]
+    - Modelo modelo[1]
+    - Anio anio[1]
+    - PrecioDia precio[1]
+    + Bandera: Disponible()
+}
+
+class Auto
+class Moto{
+    - Cilindrada cilindrada[1]
+}
+class Camioneta{
+    - CapacidadCarga capacidad[1]
+}
+
+Auto --|> Vehiculo
+Moto --|> Vehiculo
+Camioneta --|> Vehiculo
+
+
+class Cliente{
+    - Id id[1]
+    - Nombre nombre[1]
+    - DNI dni[1]
+    - Telefono telefono[1]
+    + Bandera: PuedeAlquilar()
+}
+
+
+class Alquiler{
+    - Codigo codigo[1]
+    - FechaInicio fechaInicio[1]
+    - FechaFin fechaFin[1]
+    - CostoTotal costo[1]
+    - Estado estado[1]
+    - Cliente cliente[1]
+    - Vehiculo vehiculos[1..*]
+    + Costo: CalcularCosto(Vehiculo)
+    + Estado: FinalizarAlquiler()
+}
+
+
+class Sistema{
+}
+
+
+Cliente "1" o-- "0..*" Alquiler
+Alquiler "1" o-- "1..*" Vehiculo
+
+Sistema "1" o-- "0..*" Cliente
+Sistema "1" o-- "0..*" Vehiculo
+Sistema "1" o-- "0..*" Alquiler
+
+Vehiculo "1" o-- "0..*" Alquiler
+
+@enduml
